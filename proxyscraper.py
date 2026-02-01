@@ -16,6 +16,7 @@ anomyousnworking = []
 proxiesscraped = 0
 proxieschecked = 0
 
+
 http1 = "https://raw.githubusercontent.com/TheSpeedX/SOCKS-List/master/http.txt"
 
 http2 = "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/http.txt"
@@ -50,7 +51,7 @@ socks5_6="https://raw.githubusercontent.com/iplocate/free-proxy-list/refs/heads/
 
 
 defaultconfig = {
-    "threads": 10,
+    "threads": 50,
     "usersettimeout": 12,
     "scraped_proxies_file": "scraped.txt",
     "http_out_file": "http.txt",
@@ -162,7 +163,8 @@ s = requests.Session()
 s.trust_env = False
 realip = s.get("https://httpbin.org/ip", timeout=10).json()["origin"].split(",")[0].strip()
 
-
+ses = requests.Session()
+ses.trust_env=False
 
 def proxycheck(proxy,mode,test_url):
     
@@ -170,12 +172,9 @@ def proxycheck(proxy,mode,test_url):
     proxy = proxy.strip()
     iponly = proxy.split(":")[0]
 
-    ses = requests.Session()
-    ses.trust_env=False
+
     
     try:
-
-
         if mode == "http":
             proxies={"http": f"http://{proxy}"}
         elif mode == "https":
@@ -206,16 +205,19 @@ def proxycheck(proxy,mode,test_url):
             #print("REAL IP:", realip)
             #print("proxyip:",ip)
             
+
+            #print(proxy,anonymous)
+        #return proxy, True, anonymous,False
+            
     except requests.RequestException:
         proxieschecked+=1
         pass
     return proxy, False,False
 
 
-
-
-
 def runcheckerthreads():
+    checked=0
+    save_every=500
     workingproxies.clear()
     anomyousnworking.clear()
     with open(conf["check_proxy_path"],"r") as f:
@@ -223,23 +225,26 @@ def runcheckerthreads():
         proxies = [prox.strip() for prox in f.readlines()]
     with ThreadPoolExecutor(max_workers=conf["threads"]) as executor:
         futures = [executor.submit(proxycheck, proxy,mode,test_url) for proxy in proxies]
-        for future in as_completed(futures):
+        start = time.perf_counter()
+        for future in as_completed(futures): 
             proxy,works,anonymous=future.result()
+            checked+=1
+            elapsed = time.perf_counter() - start
+            pps=checked/elapsed
             if works:
                 if not anonymous:
                     workingproxies.append(proxy)
                 elif anonymous:
                     anomyousnworking.append(proxy)
- 
-           
-            print(f"Total: {proxieschecked} Transparent: {len(workingproxies)} Anonymous: {len(anomyousnworking)}",end="\r")
-            with open(conf["working_proxy_path"],"w") as f:
-                for proxy in workingproxies:
-                    f.write(proxy+"\n")
-            with open(conf["anonymous_proxy_path"],"w") as f:
-                for proxy in anomyousnworking:
-                    f.write(proxy+"\n")
-
+            if checked % save_every==0:
+                with open(conf["working_proxy_path"],"w") as f:
+                    for proxy in workingproxies:
+                        f.write(proxy+"\n")
+                with open(conf["anonymous_proxy_path"],"w") as f:
+                    for proxy in anomyousnworking:
+                        f.write(proxy+"\n")
+            print(f"Total: {checked} Transparent: {len(workingproxies)} Anonymous: {len(anomyousnworking)} PPS: {pps:.0f}",end="\r")
+    #print(f"Total: {proxieschecked} Transparent: {len(workingproxies)} Anonymous: {len(anomyousnworking)}",end="\r")
 
                         
 def editconf():
@@ -256,7 +261,6 @@ def editconf():
         print("[8] Check mixed proxy file:", conf["mixed_check_file"])
         print("[9] Working proxy save file", conf["working_proxy_path"])
         print("[10] Anonymous proxy save file", conf["anonymous_proxy_path"])
-
         print("[11] Back")
         confchoice = input()
         if confchoice=="1":
@@ -347,8 +351,11 @@ while True:
         else:
             break
 
+        #elif choice2 == "2":
+        #    runcheckerthreads()
 
     elif choice1 == "3":
+        os.system('cls' if os.name == 'nt' else 'clear')
         try:
             print(f"You have scraped: {proxiesscraped} proxies")
             print(f"You have checked: {proxieschecked} proxies")
