@@ -305,8 +305,8 @@ while True:
     time.sleep(0.5)
     print("[1] Scrape Proxies\n")
     print("[2] Check Proxies\n")
-    print("[3] Session Stats")
-    print("[4] Configuration/Settings")
+    print("[3] Session Stats\n")
+    print("[4] Configuration/Settings\n")
 
     choice1 = input("")
     if choice1 == "1":
@@ -328,6 +328,7 @@ while True:
             runcheckerthreads()
 
         elif choice2 == "2":
+            os.system('cls' if os.name == 'nt' else 'clear')
             conf["check_proxy_path"] = conf["https_check_file"]
             save_config(conf)
             test_url="https://httpbin.org/ip"
@@ -335,12 +336,14 @@ while True:
             runcheckerthreads()
 
         elif choice2 == "3":
+            os.system('cls' if os.name == 'nt' else 'clear')
             conf["check_proxy_path"] = conf["socks4_check_file"]
             save_config(conf)
             test_url = "https://httpbin.org/ip"
             mode = "socks4"
             runcheckerthreads()
         elif choice2 == "4":
+            os.system('cls' if os.name == 'nt' else 'clear')
             conf["check_proxy_path"] = conf["socks5_check_file"]
             save_config(conf)
             test_url = "https://httpbin.org/ip"
@@ -349,8 +352,7 @@ while True:
         else:
             break
 
-        #elif choice2 == "2":
-        #    runcheckerthreads()
+
 
     elif choice1 == "3":
         os.system('cls' if os.name == 'nt' else 'clear')
@@ -370,4 +372,5 @@ while True:
         break
 
         
+
 
