@@ -199,9 +199,7 @@ def proxycheck(proxy,mode,test_url):
         ipaddress.ip_address(ip)
         anonymous = ip != realip
         return proxy,True,anonymous
-
-
-
+        
             #print("REAL IP:", realip)
             #print("proxyip:",ip)
             
@@ -230,7 +228,7 @@ def runcheckerthreads():
             proxy,works,anonymous=future.result()
             checked+=1
             elapsed = time.perf_counter() - start
-            pps=checked/elapsed
+            pps=checked/elapsed # calculates proxies checked per seconds using a timer set before the loop.
             if works:
                 if not anonymous:
                     workingproxies.append(proxy)
@@ -243,7 +241,7 @@ def runcheckerthreads():
                 with open(conf["anonymous_proxy_path"],"w") as f:
                     for proxy in anomyousnworking:
                         f.write(proxy+"\n")
-            print(f"Total: {checked} Transparent: {len(workingproxies)} Anonymous: {len(anomyousnworking)} PPS: {pps:.0f}",end="\r")
+            print(f"Total: {checked} Transparent: {len(workingproxies)} Anonymous: {len(anomyousnworking)} PPS: {pps:.0f}s",end="\r")
     #print(f"Total: {proxieschecked} Transparent: {len(workingproxies)} Anonymous: {len(anomyousnworking)}",end="\r")
 
                         
@@ -372,3 +370,4 @@ while True:
         break
 
         
+
