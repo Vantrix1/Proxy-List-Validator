@@ -14,9 +14,9 @@ anomyousnworking = []
 proxiesscraped = 0
 proxieschecked = 0
 
+#Github repo links
 
 http1 = "https://raw.githubusercontent.com/TheSpeedX/SOCKS-List/master/http.txt"
-
 http2 = "https://raw.githubusercontent.com/ShiftyTR/Proxy-List/master/http.txt"
 http3 = "https://raw.githubusercontent.com/proxifly/free-proxy-list/refs/heads/main/proxies/protocols/http/data.txt"
 http4 = "https://github.com/zloi-user/hideip.me/raw/refs/heads/master/http.txt"
@@ -157,6 +157,7 @@ def scrapeproxies():
             proxiesscraped += 1
             
 
+#Gets real ip to compare to ip proxies give, (determines anonymous/transparent
 s = requests.Session()
 s.trust_env = False
 realip = s.get("https://httpbin.org/ip", timeout=10).json()["origin"].split(",")[0].strip()
@@ -200,10 +201,7 @@ def proxycheck(proxy,mode,test_url):
         
             #print("REAL IP:", realip)
             #print("proxyip:",ip)
-            
-
-            #print(proxy,anonymous)
-        #return proxy, True, anonymous,False
+        
             
     except requests.RequestException:
         proxieschecked+=1
@@ -370,6 +368,7 @@ while True:
         break
 
         
+
 
 
 
