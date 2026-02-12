@@ -101,10 +101,10 @@ def scrapeproxies():
 
     elif proxytypechoice == "3":
         urlss = [socks4_1,socks4_2,socks4_3,socks4_4,socks4_5,socks4_6]
-        conf["scraped_proxies_file"] = conf["socks4_check_file"]
+        conf["scraped_proxies_file"] = conf["socks4_out_file"]
     elif proxytypechoice == "4":
         urlss = [socks5_1,socks5_2,socks5_3,socks5_4,socks5_5,socks5_6]
-        conf["scraped_proxies_file"] = conf["socks5_check_file"]
+        conf["scraped_proxies_file"] = conf["socks5_out_file"]
     else:
         scrapeproxies()
     
@@ -166,7 +166,8 @@ ses = requests.Session()
 ses.trust_env=False
 
 def proxycheck(proxy,mode,test_url):
-    
+    s = requests.Session()
+    s.trust_env = False
     global proxieschecked
     proxy = proxy.strip()
     iponly = proxy.split(":")[0]
@@ -368,6 +369,7 @@ while True:
         break
 
         
+
 
 
 
