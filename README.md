@@ -24,7 +24,7 @@ A python tool I built to learn how proxy servers work and function, how requests
 + How to build a functioning CLI tool in more depth
 
 ## Performance
-### On my machine and network connection the checker can process upto 200 proxies per second depending on protocol, timeout and threading.
+On my machine and network connection the checker can process upto 200 proxies per second depending on protocol, timeout and threading.
 
 
 ## Disclaimers and important notices:
