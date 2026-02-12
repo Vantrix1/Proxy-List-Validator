@@ -34,7 +34,7 @@ A python tool I built to learn how proxy servers work and function, how requests
 On my machine and network connection the checker can process upto 200 proxies per second depending on protocol, timeout and threading.
 
 ## Disclaimers and important notices:
-This project is for learning and experimenting only, I do not condone any misuse of this project such as ban evading and other illicit activities.
-This tool only compares the difference between your original ip and your ip provided by the endpoint whilst routed through the proxy, this is a basic check and not a full anonymity check.
++ This project is for learning and experimenting only, I do NOT condone any misuse of this project such as ban evading and other illicit activities.
++ This tool only compares the difference between your original ip and your ip provided by the endpoint whilst routed through the proxy, this is a basic check and not a full anonymity check.
 
 
