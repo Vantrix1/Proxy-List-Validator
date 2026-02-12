@@ -23,9 +23,6 @@ A python tool I built to learn how proxy servers work and function, how requests
 + How to create configs with JSON
 + How to build a functioning CLI tool in more depth
 
-## Performance
-On my machine and network connection the checker can process upto 200 proxies per second depending on protocol, timeout and threading.
-
 ## Improvements for the future
 + Switch to argparse and CLI
 + Header checks
@@ -33,7 +30,8 @@ On my machine and network connection the checker can process upto 200 proxies pe
 + Cleaner code separated into files (in progress)
 + Add benchmark tests
 
-
+## Performance
+On my machine and network connection the checker can process upto 200 proxies per second depending on protocol, timeout and threading.
 
 ## Disclaimers and important notices:
 This project is for learning and experimenting only, I do not condone any misuse of this project such as ban evading and other illicit activities.
