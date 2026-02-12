@@ -1,5 +1,7 @@
 # proxy-list-validator
 
+A python tool I built to learn how proxy servers work and function, how requests are routed through them and how simultaneous threads work.
+
 ## Proxy scraper and checker.
 + Program that scrapes proxies using public sources, (HTTP,HTTPS,SOCKS4,SOCKS5).
 + Validates working proxies and checks to see if they hide your ip address and are secure.
@@ -13,4 +15,17 @@
 + OS and Time for CLI interface and calculating proxy speeds and elapsed time.
 + JSON to save and load config files.
 
+## What i learned
++ How requests route through proxies.
++ The use cases of different proxy and web protocols.
++ Simultaneous threads with Concurrent.futures
++ File handling in more depth (I already had some knowledge from earlier projects)
++ How to create configs with JSON
++ How to build a functioning CLI tool in more depth
 
+## Performance
+### On my machine and network connection the checker can process upto 200 proxies per second depending on protocol, timeout and threading.
+
+
+## Disclaimers and important notices:
+###
