@@ -157,7 +157,7 @@ def scrapeproxies():
             proxiesscraped += 1
             
 
-#Gets real ip to compare to ip proxies give, (determines anonymous/transparent
+#Gets real ip to compare to ip proxies give, (determines anonymous/transparent)
 s = requests.Session()
 s.trust_env = False
 realip = s.get("https://httpbin.org/ip", timeout=10).json()["origin"].split(",")[0].strip()
@@ -175,6 +175,7 @@ def proxycheck(proxy,mode,test_url):
 
     
     try:
+        #changes protocol to check based on mode selected:
         if mode == "http":
             proxies={"http": f"http://{proxy}"}
         elif mode == "https":
@@ -188,10 +189,10 @@ def proxycheck(proxy,mode,test_url):
         
         proxieschecked+=1
 
-            #os.system('cls' if os.name == 'nt' else 'clear')
-        
-        
 
+        
+        
+    
         if r.status_code != 200:
             return proxy, False,False
         ip = r.json()["origin"].split(",")[0].strip()
@@ -219,7 +220,7 @@ def runcheckerthreads():
         print(f"Checking {conf['check_proxy_path']} against {test_url} using mode {mode}")
         proxies = [prox.strip() for prox in f.readlines()]
     with ThreadPoolExecutor(max_workers=conf["threads"]) as executor:
-        futures = [executor.submit(proxycheck, proxy,mode,test_url) for proxy in proxies]
+        futures = [executor.submit(proxycheck, proxy,mode,test_url) for proxy in proxies #creates multiple threads which check different proxies at once]
         start = time.perf_counter()
         for future in as_completed(futures): 
             proxy,works,anonymous=future.result()
@@ -369,6 +370,7 @@ while True:
         break
 
         
+
 
 
 
