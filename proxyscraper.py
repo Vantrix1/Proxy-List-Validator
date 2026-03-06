@@ -88,7 +88,7 @@ conf = load_config()
 
 def scrapeproxies():
     global proxiesscraped
-    proxytypechoice = input("[1] HTTP\n[2] HTTPS\n[3] SOCKS4\n[4] SOCKS5")
+    proxytypechoice = input("[1] HTTP\n[2] HTTPS\n[3] SOCKS4\n[4] SOCKS5\n")
 
     urlss =[]
     if proxytypechoice == "1":
@@ -368,11 +368,5 @@ while True:
         editconf()
     else:
         break
-
-        
-
-
-
-
 
 
